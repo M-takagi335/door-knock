@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="お気に入りの扉の音で、入室と退室。">
+<title>扉のある部屋</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<main class="room">
+  <header>
+    <h1>扉のある部屋</h1>
+    <p id="status" class="status" role="status">未入室</p>
+  </header>
+  <div class="scene" aria-hidden="true">
+    <div class="arch"></div>
+    <div class="floor"></div>
+    <div class="frame">
+      <div class="interior"></div>
+      <div id="door" class="door">
+        <div class="panel upper"></div><div class="panel lower"></div><div class="knob"></div>
+      </div>
+    </div>
+  </div>
+  <button id="action" class="primary" type="button">入室する</button>
+  <section class="settings" aria-label="効果音の設定">
+    <label for="choice">扉の効果音</label>
+    <div class="select-wrap"><select id="choice"><option value="random">ランダム</option></select></div>
+    <div class="previews">
+      <button id="preview-enter" type="button">入室音を試聴</button>
+      <button id="preview-exit" type="button">退室音を試聴</button>
+    </div>
+    <p id="feedback" class="feedback" role="status"></p>
+  </section>
+</main>
+</body>
+</html>

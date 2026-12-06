@@ -1,0 +1,160 @@
+:root {
+  color-scheme: light;
+  font-family: "Yu Gothic UI", "Hiragino Sans", system-ui, sans-serif;
+  color: #38291f;
+  background: #f6eddf;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 4vw, 38px);
+  background: radial-gradient(ellipse at 50% 15%, #fff9ee, #f3e6d4 75%);
+}
+.room { width: min(100%, 350px); text-align: center; }
+h1 {
+  margin: 0;
+  font: 600 clamp(1.65rem, 6vw, 2.1rem)/1.35 "Yu Mincho", "Hiragino Mincho ProN", serif;
+  letter-spacing: .12em;
+}
+.status {
+  width: fit-content;
+  margin: 12px auto 0;
+  border-radius: 20px;
+  padding: 4px 13px;
+  background: #eaddca;
+  color: #624936;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.status.inside { background: #dce6d2; color: #364f36; }
+.scene {
+  position: relative;
+  height: clamp(205px, 35vh, 288px);
+  margin: 15px 0 19px;
+  display: grid;
+  place-items: end center;
+}
+.arch {
+  position: absolute;
+  inset: 3% 10% 10%;
+  border-radius: 50% 50% 10% 10% / 56% 56% 10% 10%;
+  background: radial-gradient(ellipse at 54% 50%, #ffdf9f, #eed2aa 73%);
+  opacity: .75;
+}
+.floor {
+  position: absolute;
+  bottom: 1%;
+  width: 85%;
+  height: 13%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #52270e48, transparent 72%);
+}
+.frame {
+  position: relative;
+  width: 43%;
+  height: 86%;
+  margin-bottom: 5%;
+  border: 9px solid #734728;
+  border-bottom-width: 6px;
+  border-radius: 8px 8px 3px 3px;
+  perspective: 600px;
+  background: #201610;
+  box-shadow: 0 0 0 3px #9e6840, 6px 10px 18px #57321d55;
+}
+.interior {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 78% 22%, #fbd485, transparent 72%), linear-gradient(#604229, #372317);
+}
+.door {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  border: 2px solid #965332;
+  background: repeating-linear-gradient(92deg, #542a141a 0 1px, transparent 3px 10px), linear-gradient(100deg, #ad6942, #8c4f31);
+  box-shadow: inset 0 0 0 3px #d08c5655;
+}
+.panel {
+  position: absolute;
+  left: 13%;
+  width: 70%;
+  border: 3px solid #784327;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 2px #cb855356, 1px 1px 0 #d1996e80;
+  background: linear-gradient(120deg, #8a4f33, #9c5b38);
+}
+.upper { top: 9%; height: 42%; }
+.lower { bottom: 9%; height: 30%; }
+.knob {
+  position: absolute;
+  right: 7%;
+  top: 54%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 33% 29%, #ffdc8f, #bd833d 58%, #754524);
+  box-shadow: 1px 2px 3px #331b14a0;
+}
+button, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled, select:disabled { cursor: default; }
+:focus-visible { outline: 3px solid #8a502b; outline-offset: 3px; }
+.primary {
+  width: 100%;
+  min-height: 62px;
+  border: 1px solid #63351f;
+  border-radius: 13px;
+  color: #fff8ec;
+  background: #783f29;
+  box-shadow: 0 4px 0 #562e1f, 0 8px 16px #673b242e;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+.primary:hover:enabled { background: #8b4a30; }
+.primary:disabled { background: #825747; }
+.settings { margin-top: 25px; text-align: left; }
+label { display: block; margin-bottom: 6px; font-size: .875rem; font-weight: 650; }
+.select-wrap { position: relative; }
+.select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: calc(50% - 5px);
+  width: 8px;
+  height: 8px;
+  border: solid #74533d;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+select {
+  appearance: none;
+  width: 100%;
+  min-height: 46px;
+  padding: 7px 42px 7px 13px;
+  border: 1px solid #b59a80;
+  border-radius: 8px;
+  background: #fffbf3;
+  color: inherit;
+}
+select:disabled { background: #eae0d2; color: #634e41; }
+.previews { display: flex; justify-content: center; gap: 10px; margin-top: 8px; }
+.previews button {
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #644530;
+  font-size: .875rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.previews button:hover:enabled { background: #eadcc9; }
+.previews button:disabled { opacity: .65; }
+.feedback { margin: 0; text-align: center; font-size: .875rem; color: #75402c; }
+.feedback:empty { display: none; }
