@@ -2,18 +2,18 @@
 
 // Each clip specifies when opening starts, the door opens fully, closing starts, and the door shuts.
 const doors = {
-  wooden_door: ["木製の扉", [1.42,2.46,2.96,3.36], [.34,1.38,1.73,2.13]],
-  school_sliding_door: ["学校の引き戸", [1.05,1.883,2.333,3.068], [.12,.953,1.253,1.988], true],
-  library_door: ["図書館の扉", [1.67,2.71,3.26,3.86], [.44,1.48,1.88,2.48]],
-  cafe_door: ["喫茶店の扉", [.26,.85,1.40,1.78], [.26,.85,1.15,1.53]],
-  study_door: ["重厚な書斎の扉", [1.57,2.61,3.06,3.56], [.44,1.48,1.83,2.33]],
-  shoji: ["和室の障子", [.12,1.09,1.59,2.4145], [.12,.9445,1.2445,1.972], true],
-  office_door: ["オフィスの扉", [1.13,1.87,2.32,2.67], [.25,.99,1.29,1.64]],
-  automatic_door: ["自動ドア", [.12,1.381,1.931,3.095], [.12,1.187,1.537,2.507], true],
-  old_mansion_door: ["古い洋館の扉", [1.47,2.91,3.11,3.56], [.44,1.68,1.88,2.33]],
-  metal_door: ["金属製の扉", [1.57,2.51,2.91,3.26], [.39,1.33,1.63,1.98]],
-  train_door: ["電車の扉", [.30,1.59,2.32,3.316], [.30,1.394,1.924,2.724], true],
-  futuristic_door: ["近未来の扉", [.60,1.45,1.95,2.75], [.12,.97,1.27,2.07], true],
+  wooden_door: ["木製の扉", [1.45, 1.98, 2.21, 3.39], [0.32, 1.14, 1.68, 2.19]],
+  school_sliding_door: ["学校の引き戸", [2.49, 2.74, 3.09, 3.7], [0.48, 0.87, 1.11, 1.58], true],
+  library_door: ["図書館の扉", [0.98, 1.39, 1.57, 1.81], [0.24, 0.89, 1.35, 1.83]],
+  cafe_door: ["喫茶店の扉", [0.07, 0.42, 1.02, 1.52], [0.1, 0.3, 0.38, 0.59]],
+  study_door: ["重厚な書斎の扉", [1.19, 1.41, 1.54, 1.83], [1, 1.33, 1.56, 1.91]],
+  shoji: ["和室の障子", [0.18, 0.83, 1.42, 2.04], [0.15, 0.86, 1.36, 2.06], true],
+  office_door: ["オフィスの扉", [0.32, 0.81, 1.16, 1.67], [0.19, 0.62, 1.19, 1.46]],
+  automatic_door: ["自動ドア", [0.14, 0.71, 0.99, 1.49], [0.43, 0.93, 1.44, 1.88], true],
+  old_mansion_door: ["古い洋館の扉", [0.51, 0.76, 1.19, 2.22], [0.23, 0.83, 1.24, 2.14]],
+  metal_door: ["金属製の扉", [0.05, 0.19, 0.38, 0.6], [0.1, 0.26, 0.43, 0.67]],
+  train_door: ["電車の扉", [0.28, 1.17, 1.81, 2.57], [0.36, 1.03, 1.72, 2.28], true],
+  futuristic_door: ["近未来の扉", [0.05, 0.44, 0.82, 1.42], [0.08, 0.46, 0.95, 1.52], true],
 };
 const keys = Object.keys(doors);
 const storageKey = "door-room.settings.v1";
@@ -105,7 +105,7 @@ async function play(id, direction, transition) {
   let frame;
   try {
     animation = transition ? animateDoor(id, direction) : null;
-    audio.src = "audio/" + id + "_" + direction + ".wav";
+    audio.src = "audio/" + id + "_" + direction + ".wav?v=2";
     await new Promise((resolve, reject) => {
       audio.onended = resolve;
       audio.onerror = reject;
