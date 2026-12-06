@@ -43,6 +43,12 @@ function restore() {
     mode: saved?.mode === "manual" && manualDoor ? "manual" : "random",
     manualDoor,
     activeDoor,
+    randomRemaining: Array.isArray(saved?.randomRemaining)
+      ? [...new Set(saved.randomRemaining.filter(id => keys.includes(id)))]
+      : [],
+    lastRandomDoor: keys.includes(saved?.lastRandomDoor)
+      ? saved.lastRandomDoor
+      : saved?.mode !== "manual" ? activeDoor : null,
   };
 }
 
@@ -63,7 +69,25 @@ function render() {
   action.disabled = previewEnter.disabled = previewExit.disabled = busy;
 }
 
-function selectedDoor() {
+function drawRandomDoor() {
+  if (state.randomRemaining.length === 0) {
+    const shuffled = [...keys];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    if (shuffled[0] === state.lastRandomDoor) {
+      const j = 1 + Math.floor(Math.random() * (shuffled.length - 1));
+      [shuffled[0], shuffled[j]] = [shuffled[j], shuffled[0]];
+    }
+    state.randomRemaining = shuffled;
+  }
+  const id = state.randomRemaining.shift();
+  state.lastRandomDoor = id;
+  return id;
+}
+
+function previewDoor() {
   return state.activeDoor ?? (state.mode === "manual" ? state.manualDoor :
     keys[Math.floor(Math.random() * keys.length)]);
 }
@@ -131,9 +155,14 @@ choice.addEventListener("change", () => {
   save();
   render();
 });
-action.addEventListener("click", () => play(selectedDoor(), state.inside ? "exit" : "enter", true));
-previewEnter.addEventListener("click", () => play(selectedDoor(), "enter", false));
-previewExit.addEventListener("click", () => play(selectedDoor(), "exit", false));
+action.addEventListener("click", () => {
+  if (busy) return;
+  if (state.inside) return play(state.activeDoor, "exit", true);
+  const id = state.mode === "manual" ? state.manualDoor : drawRandomDoor();
+  return play(id, "enter", true);
+});
+previewEnter.addEventListener("click", () => play(previewDoor(), "enter", false));
+previewExit.addEventListener("click", () => play(previewDoor(), "exit", false));
 window.addEventListener("storage", (event) => {
   if (event.key !== storageKey && event.key !== null) return;
   state = restore();
